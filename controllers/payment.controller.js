@@ -90,7 +90,7 @@ export const update = async (req, res) => {
     }
 }
 
-export const destroy = async (req, res) => {
+export const deletePayment = async (req, res) => {
     try {
         const { id } = req.body
         

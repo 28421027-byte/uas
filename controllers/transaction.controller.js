@@ -16,26 +16,7 @@ export const create =async (req, res) => {
     })
 }
 
-export const getById = async (req,res) => {
-    const body = req.body
-    const transaction = await prisma.transaction.findUnique({
-        where : {
-            id : Number(id)
-        },
-        include :{
-            customer: true
-        }
-    })
-    if(!transaction){
-        return res.status(400).json({
-            message :"data tidak ditemukan"
-        }) 
-    }
-    return res.json({
-        message : "data berhasil ditemukan",
-        data:transaction
-    })
-}
+
 
 export const getALL = async (req , res) =>{
     const transaction = await prisma.transaction.findMany({
@@ -80,7 +61,7 @@ export const update = async (req,res) => {
     }
 }
 
-export const destroy = async (req ,res) => {
+export const deleteTransaction = async (req ,res) => {
     try {
         const {id} =req.body
         await prisma.transaction.delete({
