@@ -13,7 +13,10 @@ app.use(express.json())
 const imagePath = express.static(path.join(process.cwd(),'uploads'))
 app.use('/image',imagePath)
 
-app.use(cors())
+app.use(cors({
+    origin: 'http://localhost:3000',
+    credentials: true
+}))
 
 app.get('/', (req, res) => {
     res.send("Helloworld!")
